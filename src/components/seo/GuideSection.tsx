@@ -93,9 +93,9 @@ export const GuideSection: React.FC = () => {
 
       {/* Scientific Benefits Grid */}
       <div className="mb-16">
-        <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-6 text-center">
+        <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-6 text-center">
           Why Timeboxing Delivers Proven Results
-        </h3>
+        </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {benefits.map((b, idx) => {
             const Icon = b.icon;
@@ -108,9 +108,9 @@ export const GuideSection: React.FC = () => {
                   <Icon className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-sm text-slate-900 dark:text-white mb-1">
+                  <h3 className="font-bold text-sm text-slate-900 dark:text-white mb-1">
                     {b.title}
-                  </h4>
+                  </h3>
                   <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                     {b.desc}
                   </p>

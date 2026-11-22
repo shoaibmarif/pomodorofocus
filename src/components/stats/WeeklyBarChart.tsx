@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import { UserStats } from '../../types';
 import { getLast7Days, getLocalDateString } from '../../utils/time';

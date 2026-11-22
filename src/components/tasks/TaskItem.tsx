@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState } from 'react';
 import { CheckCircle2, Circle, Trash2, Edit2, Check, X, Star } from 'lucide-react';
 import { Task } from '../../types';
@@ -47,8 +49,8 @@ export const TaskItem: React.FC<TaskItemProps> = ({
         <button
           type="button"
           onClick={() => onToggleComplete(task.id)}
-          aria-label={task.completed ? 'Mark uncompleted' : 'Mark completed'}
-          className="text-slate-400 hover:text-emerald-500 dark:text-slate-500 dark:hover:text-emerald-400 transition-colors flex-shrink-0"
+          aria-label={task.completed ? `Mark "${task.title}" as incomplete` : `Mark "${task.title}" as completed`}
+          className="min-h-[36px] min-w-[36px] flex items-center justify-center text-slate-400 hover:text-emerald-500 dark:text-slate-500 dark:hover:text-emerald-400 transition-colors flex-shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-lg"
         >
           {task.completed ? (
             <CheckCircle2 className="w-5 h-5 text-emerald-500 fill-emerald-500/20" />
@@ -61,7 +63,11 @@ export const TaskItem: React.FC<TaskItemProps> = ({
         <div className="min-w-0 flex-1">
           {isEditing ? (
             <div className="flex items-center gap-1.5">
+              <label htmlFor={`edit-task-${task.id}`} className="sr-only">
+                Edit task title
+              </label>
               <input
+                id={`edit-task-${task.id}`}
                 type="text"
                 value={editTitle}
                 onChange={(e) => setEditTitle(e.target.value)}
@@ -70,19 +76,22 @@ export const TaskItem: React.FC<TaskItemProps> = ({
                   if (e.key === 'Escape') handleCancelEdit();
                 }}
                 autoFocus
+                aria-label="Edit task title"
                 className="w-full px-2 py-1 text-sm bg-slate-100 dark:bg-surface-800 border border-slate-300 dark:border-surface-600 rounded-lg text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-focus/50"
               />
               <button
                 type="button"
                 onClick={handleSaveEdit}
-                className="p-1 text-emerald-600 hover:text-emerald-700 dark:text-emerald-400"
+                aria-label="Save task title"
+                className="min-h-[32px] min-w-[32px] p-1 flex items-center justify-center text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-lg"
               >
                 <Check className="w-4 h-4" />
               </button>
               <button
                 type="button"
                 onClick={handleCancelEdit}
-                className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                aria-label="Cancel editing"
+                className="min-h-[32px] min-w-[32px] p-1 flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-500 rounded-lg"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -109,24 +118,25 @@ export const TaskItem: React.FC<TaskItemProps> = ({
 
           {/* Pomodoro count */}
           <div className="flex items-center gap-1.5 mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-            <span>🍅</span>
+            <span aria-hidden="true">🍅</span>
             <span className="font-semibold text-slate-700 dark:text-slate-300">
               {task.actPomodoros}
             </span>
-            <span>/</span>
-            <span>{task.estPomodoros}</span>
+            <span aria-hidden="true">/</span>
+            <span>{task.estPomodoros} estimated</span>
           </div>
         </div>
       </div>
 
-      {/* Action buttons */}
-      <div className="flex items-center gap-1 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+      {/* Action buttons (always accessible on mobile, visible on focus/hover on desktop) */}
+      <div className="flex items-center gap-1 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100 transition-opacity">
         {!task.completed && (
           <button
             type="button"
             onClick={() => onSetActive(task.id)}
             title={isActive ? 'Active Task' : 'Set as active focus task'}
-            className={`px-2.5 py-1 rounded-xl text-xs font-semibold transition-all ${
+            aria-label={isActive ? `"${task.title}" is currently active` : `Set "${task.title}" as active task`}
+            className={`px-2.5 py-1.5 min-h-[36px] rounded-xl text-xs font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-focus ${
               isActive
                 ? 'bg-focus text-white shadow-sm'
                 : 'bg-slate-100 dark:bg-surface-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-surface-700'
@@ -140,7 +150,8 @@ export const TaskItem: React.FC<TaskItemProps> = ({
           type="button"
           onClick={() => setIsEditing(true)}
           title="Edit title"
-          className="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors"
+          aria-label={`Edit task "${task.title}"`}
+          className="min-h-[36px] min-w-[36px] p-2 flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-focus rounded-lg"
         >
           <Edit2 className="w-4 h-4" />
         </button>
@@ -149,7 +160,8 @@ export const TaskItem: React.FC<TaskItemProps> = ({
           type="button"
           onClick={() => onDelete(task.id)}
           title="Delete task"
-          className="p-1.5 text-slate-400 hover:text-rose-500 dark:hover:text-rose-400 transition-colors"
+          aria-label={`Delete task "${task.title}"`}
+          className="min-h-[36px] min-w-[36px] p-2 flex items-center justify-center text-slate-400 hover:text-rose-500 dark:hover:text-rose-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 rounded-lg"
         >
           <Trash2 className="w-4 h-4" />
         </button>

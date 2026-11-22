@@ -1,6 +1,7 @@
+'use client';
+
 import React, { useEffect, useRef } from 'react';
-import { Target, CheckCircle2, Trophy } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { Target, Trophy } from 'lucide-react';
 import { UserStats, DailyGoalSettings } from '../../types';
 import { isSameDay } from '../../utils/time';
 
@@ -22,16 +23,18 @@ export const DailyGoalCard: React.FC<DailyGoalCardProps> = ({ stats, dailyGoalSe
   useEffect(() => {
     if (isGoalReached && !confettiFiredRef.current) {
       confettiFiredRef.current = true;
-      try {
-        confetti({
-          particleCount: 80,
-          spread: 70,
-          origin: { y: 0.6 },
-          colors: ['#EF4444', '#10B981', '#F59E0B', '#6366F1'],
-        });
-      } catch {
-        // ignore if canvas-confetti fails
-      }
+      // Dynamically load canvas-confetti only when goal celebration actually fires
+      import('canvas-confetti')
+        .then((module) => {
+          const confetti = module.default;
+          confetti({
+            particleCount: 80,
+            spread: 70,
+            origin: { y: 0.6 },
+            colors: ['#EF4444', '#10B981', '#F59E0B', '#6366F1'],
+          });
+        })
+        .catch(() => {});
     }
   }, [isGoalReached]);
 
@@ -56,28 +59,29 @@ export const DailyGoalCard: React.FC<DailyGoalCardProps> = ({ stats, dailyGoalSe
           <span className="text-base sm:text-lg font-mono font-bold text-slate-900 dark:text-white">
             {todayCompleted}
           </span>
-          <span className="text-xs text-slate-400 font-mono"> / {target}</span>
+          <span className="text-xs font-mono text-slate-400 dark:text-slate-500">
+            {' '}/ {target}
+          </span>
         </div>
       </div>
 
-      {/* Progress bar */}
-      <div className="w-full bg-slate-100 dark:bg-surface-800 h-3 rounded-full overflow-hidden p-0.5 border border-slate-200/60 dark:border-surface-700/60">
+      {/* Goal Progress Bar */}
+      <div
+        role="progressbar"
+        aria-valuenow={percent}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-label="Daily goal completion percentage"
+        className="w-full h-2.5 bg-slate-100 dark:bg-surface-800 rounded-full overflow-hidden"
+      >
         <div
           style={{ width: `${percent}%` }}
           className={`h-full rounded-full transition-all duration-500 ${
             isGoalReached
-              ? 'bg-gradient-to-r from-emerald-500 to-teal-400 shadow-sm shadow-emerald-500/30'
-              : 'bg-gradient-to-r from-focus to-amber-500 shadow-sm shadow-focus/30'
+              ? 'bg-gradient-to-r from-amber-500 to-emerald-500'
+              : 'bg-gradient-to-r from-focus to-rose-400'
           }`}
         />
-      </div>
-
-      <div className="flex items-center justify-between mt-2.5 text-xs text-slate-500 dark:text-slate-400">
-        <div className="flex items-center gap-1">
-          {isGoalReached && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />}
-          <span>{percent}% completed</span>
-        </div>
-        <span>Target: {target} Pomodoros</span>
       </div>
     </div>
   );

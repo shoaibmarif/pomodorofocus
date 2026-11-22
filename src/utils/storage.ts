@@ -1,4 +1,5 @@
 export function loadFromStorage<T>(key: string, defaultValue: T): T {
+  if (typeof window === 'undefined') return defaultValue;
   try {
     const raw = localStorage.getItem(key);
     if (!raw) return defaultValue;
@@ -10,6 +11,7 @@ export function loadFromStorage<T>(key: string, defaultValue: T): T {
 }
 
 export function saveToStorage<T>(key: string, value: T): void {
+  if (typeof window === 'undefined') return;
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch (error) {
@@ -18,6 +20,7 @@ export function saveToStorage<T>(key: string, value: T): void {
 }
 
 export function removeFromStorage(key: string): void {
+  if (typeof window === 'undefined') return;
   try {
     localStorage.removeItem(key);
   } catch (error) {

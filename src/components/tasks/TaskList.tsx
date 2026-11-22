@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState } from 'react';
 import { CheckSquare, ListTodo } from 'lucide-react';
 import { Task } from '../../types';

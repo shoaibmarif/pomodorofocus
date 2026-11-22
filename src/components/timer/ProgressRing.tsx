@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import { TimerMode } from '../../types';
 import { MODE_CONFIG } from '../../constants/defaults';
@@ -28,11 +30,17 @@ export const ProgressRing: React.FC<ProgressRingProps> = ({
   const ringColor = MODE_CONFIG[mode].ringColor;
 
   return (
-    <div className="relative flex items-center justify-center select-none" style={{ width: size, height: size }}>
+    <div
+      role="progressbar"
+      aria-valuenow={Math.round(clampedProgress * 100)}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-label={`${MODE_CONFIG[mode].label} progress`}
+      className="relative flex items-center justify-center select-none w-[270px] h-[270px] sm:w-[320px] sm:h-[320px] max-w-full aspect-square"
+    >
       <svg
-        width={size}
-        height={size}
-        className="transform -rotate-90 transition-all duration-300 drop-shadow-xl"
+        viewBox={`0 0 ${size} ${size}`}
+        className="w-full h-full transform -rotate-90 transition-all duration-300 drop-shadow-xl"
       >
         <defs>
           <filter id={`ring-glow-${mode}`} x="-20%" y="-20%" width="140%" height="140%">
@@ -47,10 +55,10 @@ export const ProgressRing: React.FC<ProgressRingProps> = ({
           r={radius}
           className="stroke-slate-200/60 dark:stroke-surface-800/80"
           strokeWidth={strokeWidth}
-          fill="none"
+          fill="transparent"
         />
 
-        {/* Dynamic Progress track */}
+        {/* Dynamic progress circle */}
         <circle
           cx={center}
           cy={center}
@@ -60,14 +68,14 @@ export const ProgressRing: React.FC<ProgressRingProps> = ({
           strokeDasharray={circumference}
           strokeDashoffset={offset}
           strokeLinecap="round"
-          fill="none"
+          fill="transparent"
           filter={`url(#ring-glow-${mode})`}
-          className="transition-[stroke-dashoffset] duration-300 ease-linear"
+          className="transition-[stroke-dashoffset] duration-700 ease-linear"
         />
       </svg>
 
-      {/* Embedded Central Content */}
-      <div className="absolute inset-0 flex flex-col items-center justify-center p-6">
+      {/* Center content (timer digits, active task badge, cycle dots) */}
+      <div className="absolute inset-0 flex flex-col items-center justify-center p-4">
         {children}
       </div>
     </div>

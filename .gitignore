@@ -3,10 +3,14 @@ node_modules/
 .pnp
 .pnp.js
 
+# Next.js
+.next/
+out/
+next-env.d.ts
+
 # Production Builds
 dist/
 build/
-out/
 
 # Vite / Cache
 .vite/

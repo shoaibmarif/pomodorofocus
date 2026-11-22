@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import { TimerMode, TimerStatus, Task } from '../../types';
 import { MODE_CONFIG } from '../../constants/defaults';
@@ -54,16 +56,20 @@ export const TimerDisplay: React.FC<TimerDisplayProps> = ({
       {/* Mode Switcher Tabs */}
       <nav
         aria-label="Timer mode tabs"
-        className="flex items-center gap-1.5 p-1.5 bg-slate-200/70 dark:bg-surface-850/80 backdrop-blur-md rounded-2xl border border-slate-300/50 dark:border-surface-700/60 shadow-inner mb-8"
+        role="tablist"
+        aria-orientation="horizontal"
+        className="flex items-center gap-1.5 p-1.5 bg-slate-200/70 dark:bg-surface-850/80 backdrop-blur-md rounded-2xl border border-slate-300/50 dark:border-surface-700/60 shadow-inner mb-6 sm:mb-8"
       >
         {modeButtons.map((tab) => {
           const isActive = mode === tab.mode;
           return (
             <button
               key={tab.mode}
+              role="tab"
+              aria-selected={isActive}
               type="button"
               onClick={() => onSwitchMode(tab.mode)}
-              className={`px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 ${
+              className={`px-4 sm:px-5 py-2.5 min-h-[44px] rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus ${
                 isActive
                   ? 'bg-white dark:bg-surface-700/90 text-slate-900 dark:text-white shadow-md'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
@@ -85,9 +91,10 @@ export const TimerDisplay: React.FC<TimerDisplayProps> = ({
 
           {/* Big Countdown Timer with Tabular Figures */}
           <div
-            className="text-6xl sm:text-7xl font-mono font-extrabold tracking-tight text-slate-900 dark:text-white my-1 select-all"
+            className="text-5xl sm:text-7xl font-mono font-extrabold tracking-tight text-slate-900 dark:text-white my-1 select-all"
             aria-live="polite"
             aria-atomic="true"
+            aria-label={`Time remaining: ${formatTime(timeLeft)}`}
           >
             {formatTime(timeLeft)}
           </div>
@@ -107,10 +114,17 @@ export const TimerDisplay: React.FC<TimerDisplayProps> = ({
             totalInCycle={sessionsBeforeLongBreak}
             mode={mode}
           />
+
+          {/* Active task badge placed right below the dots */}
+          <ActiveTaskBadge
+            activeTask={activeTask}
+            onSelectTasksTab={onSelectTasksTab}
+            onToggleTaskComplete={onToggleTaskComplete}
+          />
         </ProgressRing>
       </div>
 
-      {/* Timer Controls: Reset, Start/Pause, Skip */}
+      {/* Timer Controls */}
       <TimerControls
         status={status}
         mode={mode}
@@ -118,13 +132,6 @@ export const TimerDisplay: React.FC<TimerDisplayProps> = ({
         onToggleStartPause={onToggleStartPause}
         onReset={onReset}
         onSkip={onSkip}
-      />
-
-      {/* Active Task Badge */}
-      <ActiveTaskBadge
-        activeTask={activeTask}
-        onSelectTasksTab={onSelectTasksTab}
-        onToggleTaskComplete={onToggleTaskComplete}
       />
     </div>
   );

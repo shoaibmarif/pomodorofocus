@@ -1,6 +1,6 @@
 # 🍅 Pomodoro Focus – Production-Ready Pomodoro Timer
 
-A modern, high-performance, and privacy-focused **Pomodoro Timer Single-Page Application (SPA)** built with **React 19**, **TypeScript**, **Vite**, and **Tailwind CSS**. 
+A modern, high-performance, and privacy-focused **Pomodoro Timer Application** built with **Next.js (App Router)**, **React 19**, **TypeScript**, and **Tailwind CSS**. 
 
 Designed for deep focus and sustained cognitive performance, this application features drift-free timer mechanics, native Web Audio synthesis, lightweight task management, local productivity analytics with 7-day activity charts, daily goal milestones, and complete offline PWA capabilities—with **zero backend or external data collection**.
 
@@ -47,7 +47,7 @@ Designed for deep focus and sustained cognitive performance, this application fe
 - **Dedicated Privacy Policy Page**: Full transparency audit of all stored keys and zero data collection guarantee at `/privacy`.
 
 ### 🎨 UI/UX Design System & Accessibility
-- **Modern Dark & Light Themes**: Obsidian slate dark mode by default (`#080D1A`), clean crisp light mode, and system preference detection.
+- **Modern Dark & Light Themes**: Obsidian slate dark mode by default (`#080D1A`), clean crisp light mode, and system preference detection with zero flash of unstyled theme.
 - **Circular SVG Progress Ring**: Glowing stroke-dashoffset animation wrapping the countdown.
 - **Cycle Indicator Dots**: `● ● ● ○` representing session progress within the current cycle.
 - **WCAG Friendly**: High contrast, visible focus states, ARIA live regions, and semantic HTML5.
@@ -70,10 +70,11 @@ Designed for deep focus and sustained cognitive performance, this application fe
 
 | Layer | Technology |
 | :--- | :--- |
-| **Framework** | [React 19](https://react.dev/) |
-| **Language** | [TypeScript 5.7](https://www.typescriptlang.org/) (Strict Mode) |
-| **Bundler & Dev Server** | [Vite 6](https://vitejs.dev/) |
+| **Framework** | [Next.js](https://nextjs.org/) (App Router, Turbopack) |
+| **UI Library** | [React 19](https://react.dev/) |
+| **Language** | [TypeScript 5](https://www.typescriptlang.org/) (Strict Mode) |
 | **Styling** | [Tailwind CSS 3.4](https://tailwindcss.com/) + PostCSS |
+| **Typography** | `next/font/google` (Inter & JetBrains Mono) |
 | **Icons** | [Lucide React](https://lucide.dev/) |
 | **Audio** | Native Web Audio API (`AudioContext`) |
 | **Visual Effects** | Canvas Confetti |
@@ -92,8 +93,17 @@ pomodoro-timer/
 │   ├── sitemap.xml             # XML sitemap (Home, Privacy, Sitemap)
 │   └── sw.js                   # Service worker for offline caching
 ├── src/
+│   ├── app/
+│   │   ├── layout.tsx          # Root layout with fonts, metadata, JSON-LD, analytics
+│   │   ├── page.tsx            # Main Pomodoro Timer view (Timer, Tasks, Stats)
+│   │   ├── globals.css         # Global Tailwind directives & styling
+│   │   ├── privacy/
+│   │   │   └── page.tsx        # Standalone Privacy Policy page (/privacy)
+│   │   └── sitemap/
+│   │       └── page.tsx        # Standalone HTML Sitemap page (/sitemap)
 │   ├── components/
 │   │   ├── common/
+│   │   │   ├── AppShell.tsx    # App provider wrapper, Header, Footer, Modals
 │   │   │   ├── Header.tsx      # App brand, theme switch, sound & settings controls
 │   │   │   ├── Footer.tsx      # Creator attribution, social links, legal navigation
 │   │   │   ├── Navigation.tsx  # Timer / Tasks / Stats pill navigation
@@ -120,9 +130,8 @@ pomodoro-timer/
 │   │   └── seo/
 │   │       ├── GuideSection.tsx    # 5-step Pomodoro workflow & cognitive benefits
 │   │       └── FaqAccordion.tsx    # Interactive FAQ accordion
-│   ├── pages/
-│   │   ├── PrivacyPage.tsx     # Dedicated standalone Privacy Policy page (/privacy)
-│   │   └── SitemapPage.tsx     # Dedicated standalone HTML Sitemap page (/sitemap)
+│   ├── context/
+│   │   └── PomodoroContext.tsx # Central context for timer, tasks, stats & settings
 │   ├── constants/
 │   │   └── defaults.ts         # Storage keys, initial states, mode configs
 │   ├── hooks/
@@ -132,21 +141,16 @@ pomodoro-timer/
 │   │   └── useTheme.ts         # Light/Dark/System theme engine
 │   ├── types/
 │   │   └── index.ts            # TypeScript interfaces and union types
-│   ├── utils/
-│   │   ├── sound.ts            # Web Audio API chime, bell, and tick synthesis
-│   │   ├── time.ts             # Time formatting and calendar helpers
-│   │   ├── storage.ts          # Safe LocalStorage serialization
-│   │   └── notifications.ts    # Web Notifications API dispatcher
-│   ├── App.tsx                 # Core app orchestrator with client routing
-│   ├── index.css               # Tailwind directives and custom styling
-│   ├── main.tsx                # React 19 root and service worker registration
-│   └── vite-env.d.ts           # Vite client environment types
-├── index.html                  # SEO metadata, Open Graph, Twitter cards, JSON-LD
+│   └── utils/
+│       ├── sound.ts            # Web Audio API chime, bell, and tick synthesis
+│       ├── time.ts             # Time formatting and calendar helpers
+│       ├── storage.ts          # Safe LocalStorage serialization
+│       └── notifications.ts    # Web Notifications API dispatcher
 ├── package.json
 ├── tailwind.config.js
 ├── postcss.config.js
 ├── tsconfig.json
-└── vite.config.ts
+└── next.config.mjs
 ```
 
 ---
@@ -155,7 +159,7 @@ pomodoro-timer/
 
 ### Prerequisites
 - [Node.js](https://nodejs.org/) (version 18 or higher recommended; tested on v22)
-- npm or pnpm / yarn
+- npm, pnpm, or yarn
 
 ### 1. Installation
 Clone the repository and install dependencies:
@@ -166,7 +170,7 @@ npm install
 ```
 
 ### 2. Development Server
-Start the local Vite development server with hot-module replacement (HMR):
+Start the local Next.js development server:
 ```bash
 npm run dev
 ```
@@ -178,10 +182,10 @@ Compile TypeScript and bundle optimized production assets:
 npm run build
 ```
 
-### 4. Local Preview
-Preview the production build locally:
+### 4. Production Run
+Start the Next.js production server:
 ```bash
-npm run preview
+npm run start
 ```
 
 ---

@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import { Flame, Clock, CheckCircle, Award } from 'lucide-react';
 import { UserStats } from '../../types';

@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import { Play, Pause, RotateCcw, SkipForward } from 'lucide-react';
 import { TimerMode, TimerStatus } from '../../types';
