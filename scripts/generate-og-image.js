@@ -85,7 +85,7 @@ async function generateOgImage() {
 
     <!-- Bottom URL Footer -->
     <text x="140" y="525" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="18" fill="#F87171" letter-spacing="0.5">
-      pomodorotimer.app
+      pomodorofocus-three.vercel.app
     </text>
     <text x="1000" y="525" font-family="system-ui, -apple-system, sans-serif" font-weight="500" font-size="16" fill="#64748B" text-anchor="end">
       Developed by Shoaib Arif
