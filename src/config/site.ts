@@ -13,8 +13,8 @@ export interface RouteMeta {
 export const siteConfig = {
   name: 'Pomodoro Focus',
   shortName: 'Pomodoro',
-  url: 'https://pomodorotimer.app',
-  ogImage: 'https://pomodorotimer.app/og-image.png',
+  url: 'https://pomodorofocus-three.vercel.app',
+  ogImage: 'https://pomodorofocus-three.vercel.app/og-image.png',
   description:
     'Free online Pomodoro Timer to improve focus and productivity. Customize focus sessions, breaks, daily goals, tasks, sounds and notifications with 100% privacy.',
   author: {
